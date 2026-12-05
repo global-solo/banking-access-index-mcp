@@ -82,5 +82,5 @@ cannot reach the macOS keychain from inside the sandbox and reports a working to
 ## Conventions
 
 TypeScript strict + ESM · conventional commits · `data/banking-access-index.json` is a **snapshot**
-refreshed by copying the GS public export, and the server prefers the live URL and reports which
+refreshed by GS's `app/scripts/build-baix-exports.mjs` on every dataset change (since 2026-12-05; it had drifted for a month before that — commit and push here after it prints `MCP snapshot refreshed`), and the server prefers the live URL and reports which
 one answered as `provenance.origin`.
