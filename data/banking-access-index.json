@@ -5,13 +5,13 @@
   "attribution": "Global Solo Banking Access Index, https://www.globalsolo.global/data/banking-access-index",
   "mined_at": "2026-07-08",
   "verified_at": "2026-10-27",
-  "methodology": "Two-stage pipeline: (1) per-provider evidence mining restricted to fetchable sources with verbatim quotes; (2) independent adversarial verification that re-fetched every source and discarded claims whose quotes were absent, misread, or overreached (239 of 268 mined claims survived). Country cells are tri-state: explicit_accept / explicit_restrict / no_published_restriction — absence from a prohibited list is never converted into acceptance. Two optional discriminators sit alongside that status in the JSON, because a single label was hiding materially different evidence on both sides of it: unknown_kind (four values) says WHY a cell is unknown, and restrict_kind (4 values) says HOW a restriction is evidenced — 8 cells name the country on a published prohibited list, 2 name it with a stated restriction attached, 15 deduce it from a closed eligibility list, and 40 derive it from a blanket citizenship/residency rule that names no country at all. The reader outcome is the same in each; the provenance is not, and this dataset is about the provenance. NOT EVERY FIELD IS IN THAT 239: dimensions added after the adversarial pass are single-pass research and are listed, with the reason, in dimension_provenance below. Read it before citing those fields at the same confidence as the core.",
+  "methodology": "Two-stage pipeline: (1) per-provider evidence mining restricted to fetchable sources with verbatim quotes; (2) independent adversarial verification that re-fetched every source and discarded claims whose quotes were absent, misread, or overreached (239 of 268 mined claims survived). Country cells are tri-state: explicit_accept / explicit_restrict / no_published_restriction — absence from a prohibited list is never converted into acceptance. Two optional discriminators sit alongside that status in the JSON, because a single label was hiding materially different evidence on both sides of it: unknown_kind (four values) says WHY a cell is unknown, and restrict_kind (4 values) says HOW a restriction is evidenced — 8 cells name the country on a published prohibited list, 1 name it with a stated restriction attached, 15 deduce it from a closed eligibility list, and 40 derive it from a blanket citizenship/residency rule that names no country at all. The reader outcome is the same in each; the provenance is not, and this dataset is about the provenance. NOT EVERY FIELD IS IN THAT 239: dimensions added after the adversarial pass are single-pass research and are listed, with the reason, in dimension_provenance below. Read it before citing those fields at the same confidence as the core.",
   "dimension_provenance": {
     "receive": "The `receive` dimension (field: inbound_international) was added 2026-07-26 (17 claims) and 2026-08-14 (Revolut Business) by single-pass primary-source research. On 2026-10-03 all 18 went through a refute-first adversarial pass by an independent verifier that re-fetched every cited source, with a positive control on each body (record: data/banking-access-index/verification-receive-2026-10-03.json). Result: 8 CONFIRMED as written; 8 CONFIRMED with the value holding but the summary saying more than its page — each summary was cut back to what the page states (e.g. Wise's 'rejects SWIFT payments without the recipient's address', Lili's 'help centre has said 51 countries'); 2 REFUTED AS CITED — Chase's source was the consumer wire FAQ and Revolut's was a marketing page that never mentions SWIFT. Neither value reversed: both were re-sourced to the providers' own business documents (Chase's Business Fee Schedule effective 06/14/2026; two en-US Revolut Business help articles) and confirmed by a second independent verifier. All 18 now carry `verification: adversarial_2026-10-03` and are counted in claim_count (239 → 257). The column is uniformly `swift_supported`; the verifier was told to treat that uniformity as a reason for more suspicion and checked each source on its own. Pattern worth keeping: every overreach was a true value with an enriched summary — detail that came from a neighbouring page or from memory — so the summary, not the value, is where single-pass research drifts.",
     "card": "The `card` dimension (field: issuance) — the 'account openable ≠ card obtainable' gate: whether physical cards ship internationally and whether virtual cards are issuable to abroad-resident owners — was added 2026-07-28 by single-pass primary-source research (5 parallel research passes, vendor help centers/terms only, verbatim quotes; one Wayback-archived citation at Airwallex flagged for re-verify). Not through the refute-first adversarial pass until 2026-10-27 (below). Re-read 2026-10-04: every evidence quote in this dimension was re-matched against a fresh fetch of its source (scripted match, then every miss re-read against the live page); record data/banking-access-index/reverify-cardphone-2026-10-04.json. This confirms the quotes; it is not an adversarial verification, so the dimension stays single-pass. ADVERSARIAL PASS 2026-10-27: two independent refute-first verifiers re-fetched every cited source for the 18 non-superseded rows, with a positive control on each body; every proposed change was then re-read against the live page by a second reader before it was applied (record: data/banking-access-index/verification-cardphone-2026-10-27.json). Result: 8 CONFIRMED as written; 9 CONFIRMED with the value holding but the summary cut back to its page (e.g. Mercury's tier counts, Payoneer's unstated shipping countries, Rho's uncited virtual-address ban); 1 SOURCE MOVED (Brex: the shipping quote is live again on the card-overview page, and the 13-country courier list flagged as uncited on 2026-08-14 was found in that page's Troubleshooting section). No issuance value changed. One proposed change was rejected: Airwallex to international_shipping on the strength of its Issuing API documentation, a different product surface that speaks of delivery destination, not cardholder residence. The 12 surviving non-unknown cells now count toward claim_count.",
     "phone_2fa": "The `phone_2fa` dimension (fields: us_phone_required, voip_policy, alt_2fa) — signup phone requirements, published VoIP/virtual-number policies, and published phone-free second factors — was added 2026-07-28 by the same single-pass research as `card`. Notable method rule: voip_policy records `published_blocked` only where the vendor states it verbatim (Wells Fargo, Novo, Bluevine, Lili-standard-flow); silence after a successful help-center search is `no_published_policy`, never converted to acceptance or blocking. Internal vendor contradictions (Relay, Bluevine, Slash) are recorded verbatim in summaries without resolution. Re-read 2026-10-04: every evidence quote in this dimension was re-matched against a fresh fetch of its source (scripted match, then every miss re-read against the live page); record data/banking-access-index/reverify-cardphone-2026-10-04.json. This confirms the quotes; it is not an adversarial verification, so the dimension stays single-pass. One vendor change was applied: Bluevine's MFA article no longer requires a US cellular number, so Bluevine moved to not_required / no_totp. ADVERSARIAL PASS 2026-10-27: two independent refute-first verifiers re-fetched every cited source for 17 non-superseded rows (51 fields) and researched Revolut Business's three fields for the first time; every proposed change was then re-read against the live page by a second reader before it was applied (record: data/banking-access-index/verification-cardphone-2026-10-27.json). Values changed: Payoneer alt_2fa no_totp→totp (its authenticator-app FAQ); Brex voip_policy→published_blocked and us_phone_required→not_required (its phone-number article); us_phone_required not_required→unknown for Mercury, Wise, Payoneer and Airwallex (each rested on silence, not a statement) and required→unknown for Bank of America and Wells Fargo (both publish a non-SMS route; their sources are consumer pages). Rejected: Found alt_2fa sms_only→no_totp — the email code it rested on is a password-reset path, not a second factor. Revolut Business's new values are single-pass and excluded. The surviving non-unknown fields now count toward claim_count.",
     "pboc_register": "`countries.china.pboc_register` was added 2026-08-11 from a full 158/158 retrieval of the PBoC 已获许可机构（支付机构）register accessed 2026-07-26 (8 list pages + 158 detail pages retained as raw HTML). It is present on the 3 providers the retrieval matched — out of the 18 in the index ON THAT DATE — and is deliberately ABSENT, not 'unknown', on the rest, which are US-domiciled banks and fintechs the register categorically cannot contain; printing a value for them would manufacture a signal out of a wrong-register lookup. PRESENT-DAY SPLIT, corrected 2026-08-27: the index now holds 19 providers, so it is 3 with the field and 16 without. Revolut Business was added as provider #19 on 2026-08-14, AFTER this retrieval, and has never been run against the register — its absence is inherited from the retrieval's date, not from a lookup. The '18' above is kept because it is the true denominator of the pass; do not re-read it as a current provider count. The field asserts a listing as printed on the accessed date, never a live licence: the register carries no status field and 10 of its 158 rows print an already-expired 有效期至. brand→entity linkage is a separate and weaker evidence layer than the register fact and is graded per row. Like the receive/card/phone_2fa dimensions this is single-pass research excluded from claim_count, and it has NOT been through the refute-first adversarial pass that produced the 239-claim core.",
-    "unknown_kind": "`countries.*.unknown_kind` was added 2026-08-14 (S196) as an ADDITIVE discriminator on cells whose `status` is `unknown`. It does not change the `status` enum, which is the public contract carried by the CC-BY exports and the Zenodo release. Motivation: an audit of all 39 unknown cells found they were four materially different states wearing one label, and that 23 of the 39 asserted absence with NO citation at all — recording 'not found' without recording where we looked, which is the failure mode that makes a false negative uncorrectable because it reads like a completed investigation. Values: `no_policy_published` (25) — the provider publishes no country-of-residence policy anywhere we looked; the cited URL is the page such a policy would live on. `mentioned_for_other_purpose` (8) — provider material names the country, but for wire destinations, spend-management support, marketing, or country of incorporation, none of which is founder-residency evidence; recorded so a later pass does not re-mine the mention and mistake it for acceptance. `absent_from_non_exhaustive_list` (5, all Bluevine) — a SUPPORTED-country list exists and is explicitly non-exhaustive ('including'), so absence from it carries no information either way; this differs from `no_published_restriction`, where a PROHIBITED list exists and absence means not-prohibited. `conflicting_sources` (1, Meow/Nigeria) — two live provider pages disagree and no single published verdict exists. This is not an absence. Evidence added in this pass is dated `accessed 2026-07-08` where the URL is reused from the original mining pass, and `accessed 2026-08-14` only where the page was actually re-read in the S196 session. No `status` value was changed and no claim was added to `claim_count`.",
+    "unknown_kind": "`countries.*.unknown_kind` was added 2026-08-14 (S196) as an ADDITIVE discriminator on cells whose `status` is `unknown`. It does not change the `status` enum, which is the public contract carried by the CC-BY exports and the Zenodo release. Motivation: an audit of all 39 unknown cells found they were four materially different states wearing one label, and that 23 of the 39 asserted absence with NO citation at all — recording 'not found' without recording where we looked, which is the failure mode that makes a false negative uncorrectable because it reads like a completed investigation. Values: `no_policy_published` (25) — the provider publishes no country-of-residence policy anywhere we looked; the cited URL is the page such a policy would live on. `mentioned_for_other_purpose` (8) — provider material names the country, but for wire destinations, spend-management support, marketing, or country of incorporation, none of which is founder-residency evidence; recorded so a later pass does not re-mine the mention and mistake it for acceptance. `absent_from_non_exhaustive_list` (5, all Bluevine) — a SUPPORTED-country list exists and is explicitly non-exhaustive ('including'), so absence from it carries no information either way; this differs from `no_published_restriction`, where a PROHIBITED list exists and absence means not-prohibited. `conflicting_sources` (1, Meow/Nigeria) — two live provider pages disagree and no single published verdict exists. This is not an absence. Evidence added in this pass is dated `accessed 2026-07-08` where the URL is reused from the original mining pass, and `accessed 2026-08-14` only where the page was actually re-read in the S196 session. No `status` value was changed and no claim was added to `claim_count`. Update 2026-11-15: the one `conflicting_sources` cell (Meow/Nigeria) became `explicit_accept` after Meow's prohibited list stopped naming Nigeria. No cell carries `conflicting_sources` now; the value stays defined.",
     "single_pass_recheck_2026_08_14": "S196 2026-08-14 — CITATION-INTEGRITY PASS over `receive`, `card` and `phone_2fa`. What was done: all 89 evidence URLs behind the 53 claims in these three dimensions were re-probed, and every anomaly the probe surfaced was then chased at content level. What was NOT done: the refute-first adversarial re-verification these dimensions still owe — no claim whose citations resolved cleanly was independently re-argued. `verification` values are therefore unchanged and claim_count is NOT incremented; these dimensions remain a lower evidence tier than the 239-claim core. Results: 77 of 89 URLs live on first probe; 10 returned 403 (Cloudflare/Zendesk challenge at Mercury, Lili, Grasshopper — a 403 is a bot gate, NOT a dead link, and was not recorded as one); 1 Wayback URL rate-limited (498); 1 found.com timeout that returned 200 on retry and is recorded as transient rather than as a finding. Substantive outcomes: (1) meow.receive was REFUTED by a live vendor page and corrected off `unknown`; (2) brex.card's primary citation was deleted by the vendor and was repaired with a Wayback snapshot carrying the verbatim quote, rather than the value being dropped; (3) airwallex.card was DOWNGRADED to `unknown` because its restriction now survives only in an archive while the live successor article is silent; (4) an uncited sub-claim inside brex.card (a 13-country courier list) was searched for on three pages, not located, and is now flagged in place instead of being silently kept or silently deleted; (5) 12 URLs were migrated to vendor-moved locations (Relay off its support subdomain, Rho to /help-center/, three retitled articles); (6) NorthOne's two claims were CONFIRMED — both assert that every NorthOne surface redirects to Relay, and both redirects still behave exactly that way. The general lesson this pass re-earns: a citation rots before the claim does, and the repair is to restore a source, not to delete a value.",
     "revolut_business_addition": "Revolut Business was added as provider #19 on 2026-08-14 (S196) by single-pass primary-source research across four vendor pages, all read in that session. It has NOT been through the refute-first adversarial re-verification pass, so its claims are EXCLUDED from claim_count, which stays at 239 and continues to describe only the adversarially verified core. UPDATE 2026-10-03: its `receive` claim has since passed the adversarial pass (re-sourced, see dimension_provenance.receive) and is counted; its other claims are still single-pass and still excluded. Origin: the S196 affiliate ICP screen declined a Revolut affiliate application because GS could not answer 'which ICP subset does this serve' — Revolut was absent from this index and its only appearance anywhere in GS data was inside a quoted Stripe passage. Researching it to dataset standard was the evidence-first alternative to applying blind, and it resolved the question: Revolut Business does admit non-US-resident owners of US entities, but only from a closed list of countries of residence. Two of the row's cells are deliberately left open rather than guessed — `rails` because two published statements conflict (local account details and ACH versus a prepaid-card banking disclosure), and `phone_2fa` because it was not researched at all, which the cell says in as many words so it is not mistaken for a searched-and-empty result. UPDATE 2026-10-27: the rest of the row passed the refute-first adversarial pass (record: data/banking-access-index/verification-cardphone-2026-10-27.json) and joins claim_count — 13 claims, see claim_count_note. `rails` now carries the Business Terms' prepaid-card statement but keeps rails_type unknown, since the custody structure is still unpublished; `phone_2fa` was researched for the first time and stays single-pass until it is re-argued."
   },
@@ -86,7 +86,7 @@
         ]
       },
       "card": {
-        "summary": "Mercury publishes two lists. Tier 1 (incl. Nigeria, Vietnam, Russia): it will not mail physical cards or issue virtual cards to residents. Tier 2 (incl. China, India, Pakistan, Indonesia, Philippines, Nepal, Sri Lanka): it will not mail physical cards; the page does not list virtual cards as restricted for these. International cards ship via Deutsche Post, typically 2-3 weeks. The page also says shipments to Bahrain, Israel, Kuwait, Oman, Qatar, Saudi Arabia and the UAE are paused, and suggests creating a virtual card meanwhile.",
+        "summary": "Mercury publishes two lists. Tier 1 (incl. Nigeria, Vietnam, Russia): it will not mail physical cards or issue virtual cards to residents. Tier 2 (incl. China, India, Pakistan, Indonesia, Philippines, Nepal, Sri Lanka): it will not mail physical cards to addresses there, and the page says residents can still create a virtual card. Eight starred Tier 2 entries (incl. Hong Kong, Singapore, Malaysia, Bangladesh) lose only the physical IO credit card; debit and virtual cards are supported. International cards ship via Deutsche Post, typically 2-3 weeks.",
         "issuance": "restricted_list",
         "card_restricted_list_url": "https://support.mercury.com/hc/en-us/articles/34087163095572",
         "verification": "adversarial_2026-10-27",
@@ -94,8 +94,8 @@
           {
             "url": "https://support.mercury.com/hc/en-us/articles/34087163095572",
             "tier": "T1",
-            "date": "accessed 2026-07-28; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert)",
-            "quote": "We are unable to mail physical cards or issue virtual cards to users who reside in the following countries: [31-country list incl. Nigeria] ... We are also unable to mail physical cards to the following countries: [15-country list incl. China, India, Pakistan] ... In the meantime, you can create a virtual card and begin using it right away."
+            "date": "accessed 2026-07-28; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert); re-read 2026-11-08 (source-change alert): the paragraph on paused shipments to Gulf states, with its 'create a virtual card' suggestion, is gone; the first list now has 32 entries (31 when recorded), lists unchanged for the eight index countries; re-read 2026-11-29 (source-change alert, full-page stealth read): the second list was reworded and grew from 15 to 23 entries — the 15 are still listed without a star, and 8 new starred entries (Bangladesh, Egypt, Hong Kong, Kenya, Malaysia, Maldives, New Zealand, Singapore) lose only the physical IO credit card; Somalia and South Sudan were also added to the first list (now 34); lists unchanged for the eight index countries",
+            "quote": "We are unable to mail physical cards or issue virtual cards to users who reside in the following countries: [34-country list incl. Nigeria] ... We can’t mail physical cards to addresses in the countries below. If you live in one of them, you can still create a virtual card and start using it right away. [23-country list incl. China, India, Pakistan] ... *In these countries, we can’t mail physical IO credit cards. Debit and virtual cards are currently supported."
           },
           {
             "url": "https://support.mercury.com/hc/en-us/articles/42288103959956-Shipping-delivery-timelines-for-Mercury-cards",
@@ -784,6 +784,12 @@
               "url": "https://wise.com/help/articles/2810318/can-i-get-usd-account-details",
               "tier": "T1",
               "date": "accessed 2026-09-07; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert)"
+            },
+            {
+              "url": "https://wise.com/help/articles/2827506/how-do-i-receive-money-with-my-usd-account-details",
+              "tier": "T1",
+              "date": "accessed 2026-11-15 (backs the note's ACH-fee sentence, which until now rested on the marketplace row only; same quote there since 2026-10-20)",
+              "quote": "ACH payments are generally free to receive, except for businesses based in Canada or the Netherlands, where there's a small fee"
             }
           ]
         },
@@ -824,20 +830,25 @@
           ]
         },
         "brazil": {
-          "status": "explicit_restrict",
-          "restrict_kind": "named_with_stated_restriction",
-          "note": "Wise's residence list states Brazil residents can hold BRL only; Brazil is not on the USD-details unavailable list. Re-read 2026-10-03: Brazil is a row of the list with that restriction, so the cell's kind was corrected from 'absent from a closed eligibility list' to 'named, with a stated restriction'; status unchanged.",
+          "status": "explicit_accept",
+          "note": "On Wise's hold-money residence list; not on the USD-details unavailable list. Wise's page for Brazil residents says they can hold over 40 currencies, including BRL, and that the same applies to a Wise Business account registered in Brazil. The residence list's Brazil row ('You can only hold BRL if you reside in Brazil') limits who can hold BRL, not which currencies a Brazil resident can hold. Corrected 2026-11-02: from 2026-10-03 this cell read that row as limiting Brazil residents to BRL and recorded an explicit restriction.",
           "evidence": [
             {
               "url": "https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise",
               "tier": "T1",
-              "date": "accessed 2026-10-03; re-read 2026-10-18 (source-change alert)",
+              "date": "accessed 2026-10-03; re-read 2026-10-18 (source-change alert); re-read 2026-11-02",
               "quote": "Brazil | You can only hold BRL if you reside in Brazil."
+            },
+            {
+              "url": "https://wise.com/help/articles/7cUlHeJwqj6AHM69S8qRCA/holding-money-if-you-live-in-brazil",
+              "tier": "T1",
+              "date": "accessed 2026-11-02",
+              "quote": "If you live in Brazil and have a personal Wise account, you can add a currency and hold over 40 currencies with us, including BRL. The same applies if you have a Wise Business account registered in Brazil."
             },
             {
               "url": "https://wise.com/help/articles/2810318/can-i-get-usd-account-details",
               "tier": "T1",
-              "date": "accessed 2026-10-03; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert)"
+              "date": "accessed 2026-10-03; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert); re-read 2026-11-02"
             }
           ]
         }
@@ -851,10 +862,10 @@
         "The trading address for US business verification cannot be a registration agency, mail-forwarding service, or virtual address; a proof-of-address document is requested."
       ],
       "access_score": {
-        "access_openness": -50,
+        "access_openness": -25,
         "evidence_coverage": 97,
-        "explicit_accept": 2,
-        "explicit_restrict": 6,
+        "explicit_accept": 3,
+        "explicit_restrict": 5,
         "no_published_restriction": 0,
         "unknown": 0,
         "evidence_credit": 16.5,
@@ -1325,9 +1336,9 @@
             "date": "accessed 2026-07-08; re-read 2026-10-11 (source-change alert)"
           },
           {
-            "url": "https://www.brex.com/journal/brex-partners-with-stripe-atlas",
+            "url": "https://web.archive.org/web/20261003223848/https://www.brex.com/journal/brex-partners-with-stripe-atlas",
             "tier": "T2",
-            "date": "accessed 2026-07-08"
+            "date": "snapshot 2026-10-03 (article removed from live site: 404 on 2026-11-13, flagged by Ahrefs site audit 2026-11-12); live page accessed 2026-07-08; snapshot shows the same article ('Launch your startup faster with Brex and Stripe Atlas', datePublished 2024-06-18)"
           }
         ]
       },
@@ -1583,13 +1594,19 @@
         ]
       },
       "fdic": {
-        "summary": "Per provider, deposits are held by Middlesex Federal Savings, F.A. (Member FDIC) and insured up to $250,000. Single sponsor bank; no multi-bank sweep program is published.",
+        "summary": "Per provider, deposits are held by Middlesex Federal Savings, F.A. (Member FDIC), the single sponsor bank, and insured up to $250,000 per depositor, per account ownership category. Through Middlesex's participation in a deposit network with Cambr Solutions, LLC, deposits may be placed at other insured banks and may become eligible for up to $5,000,000 in total FDIC insurance. Per provider, the network's availability is subject to change, and cover reverts to $250,000 if it ends; funds a customer already holds at a network bank can take the total there above insured limits.",
         "evidence": [
           {
             "url": "https://www.novo.co/help/who-is-novos-sponsor-bank",
             "tier": "T1",
-            "date": "accessed 2026-10-03; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert)",
-            "quote": "Your deposits are held at Middlesex Federal Savings and are FDIC-insured up to $250,000."
+            "date": "accessed 2026-10-03; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert); re-read 2026-11-22 (source-change alert: per-ownership-category wording and the Cambr network sentence added)",
+            "quote": "Your deposits are held at Middlesex Federal Savings and are FDIC insured up to $250,000 per depositor, per account ownership category. Through Middlesex's participation in a deposit network with Cambr Solutions, LLC, your deposits may be eligible for up to $5,000,000 in total FDIC insurance."
+          },
+          {
+            "url": "https://www.novo.co/help/are-novo-accounts-fdic-insured",
+            "tier": "T1",
+            "date": "accessed 2026-11-22",
+            "quote": "Through Middlesex’s participation in the Cambr Network, your deposits may become eligible for up to $5,000,000 in total FDIC deposit insurance. [...] If, separate from your relationship with Novo, you have funds on deposit at a Network Institution, Middlesex’s participation in the Cambr Network could cause your total deposits at such Network Institution to exceed FDIC insured limits. [...] The availability of the Cambr Network to Middlesex is subject to change. [...] In the event that the Cambr Network becomes unavailable to Middlesex, the maximum amount of FDIC deposit insurance available for deposits that you make through the Novo Platform will revert to $250,000 per depositor, per account ownership category."
           }
         ]
       },
@@ -2448,15 +2465,15 @@
         ]
       },
       "receive": {
-        "summary": "Sends and receives international wires in 130+ currencies with wire service provided by partner Column Bank, N.A.; Lili's own marketing states $15 to receive. The product page states coverage of 32+ countries and describes Lili as a financial technology company, not a bank.",
+        "summary": "Sends and receives international wires in 130+ currencies with wire service provided by partner Column Bank, N.A.; Lili's own marketing states $15 to receive. The product page states coverage of 50+ countries and describes Lili as a financial technology company, not a bank.",
         "inbound_international": "swift_supported",
         "verification": "adversarial_2026-10-03",
         "evidence": [
           {
             "url": "https://lili.co/international-payments",
             "tier": "T1",
-            "date": "accessed 2026-07-26",
-            "quote": "Send and receive money to 32+ countries in as fast as 24 hours. [...] Transparent, upfront rates—just $25 to send, $15 to receive*. [...] Wire Transfer service provided by Column Bank N.A., Member FDIC."
+            "date": "accessed 2026-07-26; re-read 2026-11-22 (source-change alert: '32+ countries' became '50+ countries')",
+            "quote": "Send and receive money to 50+ countries in as fast as 24 hours. [...] Transparent, upfront rates—just $25 to send, $15 to receive*. [...] Wire Transfer service provided by Column Bank N.A., Member FDIC."
           }
         ]
       },
@@ -2956,30 +2973,40 @@
       "website": "https://www.airwallex.com",
       "provider_type": "fintech",
       "partner_banks": "Evolve Bank & Trust",
-      "non_resident_stance": "accepts_non_residents",
+      "non_resident_stance": "conditional",
       "entity": {
-        "summary": "Business accounts only — no personal accounts offered. US companies provide an EIN letter and state formation documents with exact business-name match; eligibility requires a registered, active business in good standing.",
+        "summary": "Business accounts. An applying business entity must be fully incorporated, active and in good standing in its country of registration; sole traders are accepted in some locations, and Airwallex says its US guide covers sole proprietorships. For owners who live outside the US, the US guide sets three business conditions: registered in the US and authorized to do business there; a genuine principal place of business in the US, meaning a physical location where day-to-day management and operations take place; and no owner living in a restricted country (see residency). A PO box, virtual mailbox or mailbox rental is never accepted as that place of business. A registered agent's address is accepted only for an e-commerce business or one incorporated within the last year. For an LLC the IRS EIN letter and state formation document are requested only if Airwallex asks for more information. The eligibility page as archived on 2026-07-08 also said personal accounts for individuals are not offered; the page rewritten by 2026-11-01 no longer carries that sentence.",
         "evidence": [
           {
             "url": "https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account",
             "tier": "T1",
-            "date": "accessed 2026-08-02"
+            "date": "accessed 2026-08-02; re-read 2026-11-01 (source-change alert): page rewritten",
+            "quote": "If you apply as a business entity, it must be fully incorporated , active and in good standing in their country or territory of registration. Sole traders are accepted in some locations, including, in certain cases, non-registered sole traders. ... the US guide covers sole proprietorships",
+            "note": "Quote added 2026-11-01. The rewrite dropped the sentence the summary's former \"no personal accounts offered\" clause rested on; that clause is now scoped to the 2026-07-08 archived copy (next evidence row), not asserted as current and not asserted false."
+          },
+          {
+            "url": "https://web.archive.org/web/20260708124211/https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account",
+            "tier": "T1-archived",
+            "date": "snapshot 2026-07-08 (live page rewritten by 2026-11-01; retrieved 2026-11-01)",
+            "quote": "Our services are designed for businesses, so we're unable to offer personal accounts to individuals at this time. To be eligible for a business account, your company must meet these requirements: ... Your company must be an officially registered and active business. This means it must be fully incorporated and in good standing."
           },
           {
             "url": "https://help.airwallex.com/hc/en-gb/articles/4419267227417-Documents-required-for-companies-in-the-US",
             "tier": "T1",
-            "date": "accessed 2026-08-02"
+            "date": "accessed 2026-08-02; re-read 2026-11-08 (source-change alert): page rewritten, adds a FAQ for owners who live outside the US",
+            "quote": "Your business is registered in the US and authorized to do business there. ... Your business has a genuine principal place of business in the US ... E-commerce businesses and businesses incorporated within the last year have an exception. ... It must be a genuine, physical business location in the US. ... A PO box, virtual mailbox, or mailbox rental service. ... We may ask for a copy of your IRS EIN letter."
           }
         ]
       },
       "residency": {
-        "summary": "SSN is requested only for US persons; non-US-person signatories, control persons and beneficial owners verify with a government-issued photo ID such as a passport, per the US documents page. ITIN is not addressed.",
+        "summary": "Airwallex says it looks at where each owner lives, not at nationality, and that no owner or ultimate beneficial owner may live in a restricted country or territory. For that condition it points to its Eligible Countries and Territories page, which lists business registration locations and names no restricted set (see caveats). Non-US persons verify identity with a passport or another government-issued photo ID. A company, partnership or other entity needs no SSN or ITIN to apply; a sole proprietorship needs the owner's SSN or ITIN.",
         "ssn_itin": "passport_sufficient",
         "evidence": [
           {
             "url": "https://help.airwallex.com/hc/en-gb/articles/4419267227417-Documents-required-for-companies-in-the-US",
             "tier": "T1",
-            "date": "accessed 2026-08-02"
+            "date": "accessed 2026-08-02; re-read 2026-11-08 (source-change alert): page rewritten, adds a FAQ for owners who live outside the US",
+            "quote": "We look at where each owner lives, not at their nationality. ... No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory. ... As a non-US person, verify your identity with your passport or another government-issued photo ID. ... If your business is a company, partnership, or other entity type, you don't need an SSN or ITIN to apply. ... A sole proprietorship, registered or not, needs the owner's SSN or ITIN."
           }
         ]
       },
@@ -3083,7 +3110,7 @@
         ]
       },
       "onboarding": {
-        "summary": "Provider marketing describes account opening as fully online; the US documents page lists uploadable documents only (EIN letter, formation documents, photo-ID images) with no in-person step mentioned.",
+        "summary": "Fully online. On the US application the applicant verifies identity on a mobile device: scan a QR code, photograph the original government-issued ID and take a live selfie; no in-person step is described. Airwallex may then request more documents. For a business that is foreign or largely operated outside the US these may include a recent statement from a brick-and-mortar US bank (Airwallex says US neobank statements are not accepted for this request), contracts with established US businesses, invoices from US customers, evidence of US-based employees, or a coworking lease.",
         "remote": "fully_remote",
         "evidence": [
           {
@@ -3094,7 +3121,8 @@
           {
             "url": "https://help.airwallex.com/hc/en-gb/articles/4419267227417-Documents-required-for-companies-in-the-US",
             "tier": "T1",
-            "date": "accessed 2026-08-02"
+            "date": "accessed 2026-08-02; re-read 2026-11-08 (source-change alert): page rewritten, adds a FAQ for owners who live outside the US",
+            "quote": "Scan the QR code shown on screen with your mobile device. ... Follow the prompts to take a photo of your original government-issued ID and a live selfie. ... We may request additional documents if your business is foreign or is largely operated outside the US. ... A recent US bank statement from a brick-and-mortar bank. US neobank statements, such as Mercury statements, are not accepted for this request."
           }
         ]
       },
@@ -3118,28 +3146,28 @@
         "india": {
           "status": "unknown",
           "unknown_kind": "mentioned_for_other_purpose",
-          "note": "India is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC qualifies on it through the US row whatever the owner's residence. Airwallex's published eligibility criteria set no owner-residency condition, so no residency policy for India is published. Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
+          "note": "India is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page adds an owner condition (\"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\") and points to this list for it. The list names no restricted set and says nothing about owners, so whether it bars an owner living in India is not published. Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
           "evidence": [
             {
               "url": "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Only businesses from the countries in the table below are eligible for onboarding... The list below covers every country and region we currently support. If yours isn't listed, we're not able to process your application just yet — but we're continuously expanding our reach and hope to support your market soon. [country present on the list]",
-              "note": "Re-read 2026-10-03. WHAT THIS LIST GOVERNS: the page states \"we're only able to process account applications for businesses registered in the following countries\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, read the same day) are: an officially registered and active business, registered in an eligible country, not in an unsupported industry, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity."
+              "date": "accessed 2026-10-03; re-read 2026-11-01 (source-change alert): page rewritten, list unchanged for this country; re-read 2026-11-08 because the US documents page now points owners to it: list unchanged for this country",
+              "quote": "To apply for an Airwallex business account, your business must be registered in a supported country or territory. ... The table lists supported business registration locations and the corresponding Airwallex Entity label shown in the current eligibility list. If your registration location is not listed, Airwallex is unable to process your application at this time. [country present on the list]",
+              "note": "Re-read 2026-10-03 and 2026-11-01. WHAT THIS LIST GOVERNS: the page states \"The table lists supported business registration locations\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, re-read 2026-11-01) are: a business entity fully incorporated, active and in good standing (sole traders accepted in some locations), registered in a supported location, meeting the industry requirements, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity. Quote replaced 2026-11-01: the 2026-10-03 wording (\"Only businesses from the countries in the table below are eligible for onboarding...\") is no longer on the page. The rewrite states the registration scope more plainly, and the entity column is now labelled \"Airwallex Entity\". This country is still on the list; status unchanged."
             }
           ]
         },
         "china": {
           "status": "unknown",
           "unknown_kind": "mentioned_for_other_purpose",
-          "note": "China is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC qualifies on it through the US row whatever the owner's residence. Airwallex's published eligibility criteria set no owner-residency condition, so no residency policy for China is published. Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
+          "note": "China is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page adds an owner condition (\"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\") and points to this list for it. The list names no restricted set and says nothing about owners, so whether it bars an owner living in China is not published. Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
           "evidence": [
             {
               "url": "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Only businesses from the countries in the table below are eligible for onboarding... The list below covers every country and region we currently support. If yours isn't listed, we're not able to process your application just yet — but we're continuously expanding our reach and hope to support your market soon. [country present on the list]",
-              "note": "Re-read 2026-10-03. WHAT THIS LIST GOVERNS: the page states \"we're only able to process account applications for businesses registered in the following countries\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, read the same day) are: an officially registered and active business, registered in an eligible country, not in an unsupported industry, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity."
+              "date": "accessed 2026-10-03; re-read 2026-11-01 (source-change alert): page rewritten, list unchanged for this country; re-read 2026-11-08 because the US documents page now points owners to it: list unchanged for this country",
+              "quote": "To apply for an Airwallex business account, your business must be registered in a supported country or territory. ... The table lists supported business registration locations and the corresponding Airwallex Entity label shown in the current eligibility list. If your registration location is not listed, Airwallex is unable to process your application at this time. [country present on the list]",
+              "note": "Re-read 2026-10-03 and 2026-11-01. WHAT THIS LIST GOVERNS: the page states \"The table lists supported business registration locations\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, re-read 2026-11-01) are: a business entity fully incorporated, active and in good standing (sole traders accepted in some locations), registered in a supported location, meeting the industry requirements, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity. Quote replaced 2026-11-01: the 2026-10-03 wording (\"Only businesses from the countries in the table below are eligible for onboarding...\") is no longer on the page. The rewrite states the registration scope more plainly, and the entity column is now labelled \"Airwallex Entity\". This country is still on the list; status unchanged."
             }
           ],
           "pboc_register": {
@@ -3171,14 +3199,14 @@
         "uk": {
           "status": "unknown",
           "unknown_kind": "mentioned_for_other_purpose",
-          "note": "The UK is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC qualifies on it through the US row whatever the owner's residence. Airwallex's published eligibility criteria set no owner-residency condition, so no residency policy for the UK is published. (Airwallex's UK blog describes UK-registered businesses opening USD accounts without a US entity — a different route from the US-LLC case this index covers.) Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
+          "note": "The UK is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page adds an owner condition (\"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\") and points to this list for it. The list names no restricted set and says nothing about owners, so whether it bars an owner living in the UK is not published. (Airwallex's UK blog describes UK-registered businesses opening USD accounts without a US entity — a different route from the US-LLC case this index covers.) Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
           "evidence": [
             {
               "url": "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Only businesses from the countries in the table below are eligible for onboarding... The list below covers every country and region we currently support. If yours isn't listed, we're not able to process your application just yet — but we're continuously expanding our reach and hope to support your market soon. [country present on the list]",
-              "note": "Re-read 2026-10-03. WHAT THIS LIST GOVERNS: the page states \"we're only able to process account applications for businesses registered in the following countries\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, read the same day) are: an officially registered and active business, registered in an eligible country, not in an unsupported industry, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity."
+              "date": "accessed 2026-10-03; re-read 2026-11-01 (source-change alert): page rewritten, list unchanged for this country; re-read 2026-11-08 because the US documents page now points owners to it: list unchanged for this country",
+              "quote": "To apply for an Airwallex business account, your business must be registered in a supported country or territory. ... The table lists supported business registration locations and the corresponding Airwallex Entity label shown in the current eligibility list. If your registration location is not listed, Airwallex is unable to process your application at this time. [country present on the list]",
+              "note": "Re-read 2026-10-03 and 2026-11-01. WHAT THIS LIST GOVERNS: the page states \"The table lists supported business registration locations\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, re-read 2026-11-01) are: a business entity fully incorporated, active and in good standing (sole traders accepted in some locations), registered in a supported location, meeting the industry requirements, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity. Quote replaced 2026-11-01: the 2026-10-03 wording (\"Only businesses from the countries in the table below are eligible for onboarding...\") is no longer on the page. The rewrite states the registration scope more plainly, and the entity column is now labelled \"Airwallex Entity\". This country is still on the list; status unchanged."
             },
             {
               "url": "https://www.airwallex.com/en-uk/blog/how-to-open-a-us-business-bank-account-from-the-uk",
@@ -3190,80 +3218,80 @@
         "canada": {
           "status": "unknown",
           "unknown_kind": "mentioned_for_other_purpose",
-          "note": "Canada is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC qualifies on it through the US row whatever the owner's residence. Airwallex's published eligibility criteria set no owner-residency condition, so no residency policy for Canada is published. Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
+          "note": "Canada is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page adds an owner condition (\"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\") and points to this list for it. The list names no restricted set and says nothing about owners, so whether it bars an owner living in Canada is not published. Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
           "evidence": [
             {
               "url": "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Only businesses from the countries in the table below are eligible for onboarding... The list below covers every country and region we currently support. If yours isn't listed, we're not able to process your application just yet — but we're continuously expanding our reach and hope to support your market soon. [country present on the list]",
-              "note": "Re-read 2026-10-03. WHAT THIS LIST GOVERNS: the page states \"we're only able to process account applications for businesses registered in the following countries\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, read the same day) are: an officially registered and active business, registered in an eligible country, not in an unsupported industry, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity."
+              "date": "accessed 2026-10-03; re-read 2026-11-01 (source-change alert): page rewritten, list unchanged for this country; re-read 2026-11-08 because the US documents page now points owners to it: list unchanged for this country",
+              "quote": "To apply for an Airwallex business account, your business must be registered in a supported country or territory. ... The table lists supported business registration locations and the corresponding Airwallex Entity label shown in the current eligibility list. If your registration location is not listed, Airwallex is unable to process your application at this time. [country present on the list]",
+              "note": "Re-read 2026-10-03 and 2026-11-01. WHAT THIS LIST GOVERNS: the page states \"The table lists supported business registration locations\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, re-read 2026-11-01) are: a business entity fully incorporated, active and in good standing (sole traders accepted in some locations), registered in a supported location, meeting the industry requirements, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity. Quote replaced 2026-11-01: the 2026-10-03 wording (\"Only businesses from the countries in the table below are eligible for onboarding...\") is no longer on the page. The rewrite states the registration scope more plainly, and the entity column is now labelled \"Airwallex Entity\". This country is still on the list; status unchanged."
             }
           ]
         },
         "pakistan": {
           "status": "unknown",
           "unknown_kind": "no_policy_published",
-          "note": "Pakistan is absent from Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives: it bars a Pakistan-registered company, not a US LLC owned by a Pakistan resident, which qualifies through the US row. Airwallex's published eligibility criteria set no owner-residency condition, so no residency policy for Pakistan is published. Re-keyed 2026-10-03 from 'explicitly restricted (absent from a closed eligibility list)' — that status read the registration list as a residency list, while the cell's own note already said owner residency was not addressed.",
+          "note": "Pakistan is absent from Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives: as a registration list it bars a Pakistan-registered company, and a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page adds an owner condition (\"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\") and points to this list for it. The list names no restricted set and says nothing about owners, so whether it bars an owner living in Pakistan is not published. Re-keyed 2026-10-03 from 'explicitly restricted (absent from a closed eligibility list)' — that status read the registration list as a residency list, while the cell's own note already said owner residency was not addressed.",
           "evidence": [
             {
               "url": "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Only businesses from the countries in the table below are eligible for onboarding... The list below covers every country and region we currently support. If yours isn't listed, we're not able to process your application just yet — but we're continuously expanding our reach and hope to support your market soon. [country absent from the list]",
-              "note": "Re-read 2026-10-03. WHAT THIS LIST GOVERNS: the page states \"we're only able to process account applications for businesses registered in the following countries\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, read the same day) are: an officially registered and active business, registered in an eligible country, not in an unsupported industry, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity."
+              "date": "accessed 2026-10-03; re-read 2026-11-01 (source-change alert): page rewritten, list unchanged for this country; re-read 2026-11-08 because the US documents page now points owners to it: list unchanged for this country",
+              "quote": "To apply for an Airwallex business account, your business must be registered in a supported country or territory. ... The table lists supported business registration locations and the corresponding Airwallex Entity label shown in the current eligibility list. If your registration location is not listed, Airwallex is unable to process your application at this time. [country absent from the list]",
+              "note": "Re-read 2026-10-03 and 2026-11-01. WHAT THIS LIST GOVERNS: the page states \"The table lists supported business registration locations\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, re-read 2026-11-01) are: a business entity fully incorporated, active and in good standing (sole traders accepted in some locations), registered in a supported location, meeting the industry requirements, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity. Quote replaced 2026-11-01: the 2026-10-03 wording (\"Only businesses from the countries in the table below are eligible for onboarding...\") is no longer on the page. The rewrite states the registration scope more plainly, and the entity column is now labelled \"Airwallex Entity\". This country is still absent from the list; status unchanged."
             }
           ]
         },
         "nigeria": {
           "status": "unknown",
           "unknown_kind": "no_policy_published",
-          "note": "Nigeria is absent from Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives: it bars a Nigeria-registered company, not a US LLC owned by a Nigeria resident, which qualifies through the US row. Airwallex's published eligibility criteria set no owner-residency condition, so no residency policy for Nigeria is published. Re-keyed 2026-10-03 from 'explicitly restricted (absent from a closed eligibility list)' — that status read the registration list as a residency list, while the cell's own note already said owner residency was not addressed.",
+          "note": "Nigeria is absent from Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives: as a registration list it bars a Nigeria-registered company, and a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page adds an owner condition (\"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\") and points to this list for it. The list names no restricted set and says nothing about owners, so whether it bars an owner living in Nigeria is not published. Re-keyed 2026-10-03 from 'explicitly restricted (absent from a closed eligibility list)' — that status read the registration list as a residency list, while the cell's own note already said owner residency was not addressed.",
           "evidence": [
             {
               "url": "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Only businesses from the countries in the table below are eligible for onboarding... The list below covers every country and region we currently support. If yours isn't listed, we're not able to process your application just yet — but we're continuously expanding our reach and hope to support your market soon. [country absent from the list]",
-              "note": "Re-read 2026-10-03. WHAT THIS LIST GOVERNS: the page states \"we're only able to process account applications for businesses registered in the following countries\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, read the same day) are: an officially registered and active business, registered in an eligible country, not in an unsupported industry, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity."
+              "date": "accessed 2026-10-03; re-read 2026-11-01 (source-change alert): page rewritten, list unchanged for this country; re-read 2026-11-08 because the US documents page now points owners to it: list unchanged for this country",
+              "quote": "To apply for an Airwallex business account, your business must be registered in a supported country or territory. ... The table lists supported business registration locations and the corresponding Airwallex Entity label shown in the current eligibility list. If your registration location is not listed, Airwallex is unable to process your application at this time. [country absent from the list]",
+              "note": "Re-read 2026-10-03 and 2026-11-01. WHAT THIS LIST GOVERNS: the page states \"The table lists supported business registration locations\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, re-read 2026-11-01) are: a business entity fully incorporated, active and in good standing (sole traders accepted in some locations), registered in a supported location, meeting the industry requirements, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity. Quote replaced 2026-11-01: the 2026-10-03 wording (\"Only businesses from the countries in the table below are eligible for onboarding...\") is no longer on the page. The rewrite states the registration scope more plainly, and the entity column is now labelled \"Airwallex Entity\". This country is still absent from the list; status unchanged."
             }
           ]
         },
         "turkey": {
           "status": "unknown",
           "unknown_kind": "no_policy_published",
-          "note": "Turkey is absent from Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives: it bars a Turkey-registered company, not a US LLC owned by a Turkey resident, which qualifies through the US row. Airwallex's published eligibility criteria set no owner-residency condition, so no residency policy for Turkey is published. Re-keyed 2026-10-03 from 'explicitly restricted (absent from a closed eligibility list)' — that status read the registration list as a residency list, while the cell's own note already said owner residency was not addressed.",
+          "note": "Turkey is absent from Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives: as a registration list it bars a Turkey-registered company, and a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page adds an owner condition (\"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\") and points to this list for it. The list names no restricted set and says nothing about owners, so whether it bars an owner living in Turkey is not published. Re-keyed 2026-10-03 from 'explicitly restricted (absent from a closed eligibility list)' — that status read the registration list as a residency list, while the cell's own note already said owner residency was not addressed.",
           "evidence": [
             {
               "url": "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Only businesses from the countries in the table below are eligible for onboarding... The list below covers every country and region we currently support. If yours isn't listed, we're not able to process your application just yet — but we're continuously expanding our reach and hope to support your market soon. [country absent from the list]",
-              "note": "Re-read 2026-10-03. WHAT THIS LIST GOVERNS: the page states \"we're only able to process account applications for businesses registered in the following countries\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, read the same day) are: an officially registered and active business, registered in an eligible country, not in an unsupported industry, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity."
+              "date": "accessed 2026-10-03; re-read 2026-11-01 (source-change alert): page rewritten, list unchanged for this country; re-read 2026-11-08 because the US documents page now points owners to it: list unchanged for this country",
+              "quote": "To apply for an Airwallex business account, your business must be registered in a supported country or territory. ... The table lists supported business registration locations and the corresponding Airwallex Entity label shown in the current eligibility list. If your registration location is not listed, Airwallex is unable to process your application at this time. [country absent from the list]",
+              "note": "Re-read 2026-10-03 and 2026-11-01. WHAT THIS LIST GOVERNS: the page states \"The table lists supported business registration locations\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, re-read 2026-11-01) are: a business entity fully incorporated, active and in good standing (sole traders accepted in some locations), registered in a supported location, meeting the industry requirements, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity. Quote replaced 2026-11-01: the 2026-10-03 wording (\"Only businesses from the countries in the table below are eligible for onboarding...\") is no longer on the page. The rewrite states the registration scope more plainly, and the entity column is now labelled \"Airwallex Entity\". This country is still absent from the list; status unchanged."
             }
           ]
         },
         "brazil": {
           "status": "unknown",
           "unknown_kind": "mentioned_for_other_purpose",
-          "note": "Brazil is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC qualifies on it through the US row whatever the owner's residence. Airwallex's published eligibility criteria set no owner-residency condition, so no residency policy for Brazil is published. Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
+          "note": "Brazil is named on Airwallex's eligible-countries list, but that list governs where the COMPANY is registered, not where its owner lives; a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page adds an owner condition (\"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\") and points to this list for it. The list names no restricted set and says nothing about owners, so whether it bars an owner living in Brazil is not published. Re-keyed 2026-10-03 from 'no published restriction', which had read the registration list as a residency list.",
           "evidence": [
             {
               "url": "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Only businesses from the countries in the table below are eligible for onboarding... The list below covers every country and region we currently support. If yours isn't listed, we're not able to process your application just yet — but we're continuously expanding our reach and hope to support your market soon. [country present on the list]",
-              "note": "Re-read 2026-10-03. WHAT THIS LIST GOVERNS: the page states \"we're only able to process account applications for businesses registered in the following countries\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, read the same day) are: an officially registered and active business, registered in an eligible country, not in an unsupported industry, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity."
+              "date": "accessed 2026-10-03; re-read 2026-11-01 (source-change alert): page rewritten, list unchanged for this country; re-read 2026-11-08 because the US documents page now points owners to it: list unchanged for this country",
+              "quote": "To apply for an Airwallex business account, your business must be registered in a supported country or territory. ... The table lists supported business registration locations and the corresponding Airwallex Entity label shown in the current eligibility list. If your registration location is not listed, Airwallex is unable to process your application at this time. [country present on the list]",
+              "note": "Re-read 2026-10-03 and 2026-11-01. WHAT THIS LIST GOVERNS: the page states \"The table lists supported business registration locations\" — it is a list of the COMPANY's registration country, and UNITED STATES OF AMERICA is on it. Airwallex's eligibility criteria (https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account, re-read 2026-11-01) are: a business entity fully incorporated, active and in good standing (sole traders accepted in some locations), registered in a supported location, meeting the industry requirements, not on a sanctions list / a shell bank / a bearer-share entity — none is a condition on where the owner lives. So this page is not evidence about founder residency for a US LLC in either direction. History: on 2026-08-23 the table was a single column; by 2026-10-03 it again carries an 'AWX Legal Entity' column mapping each registration country to an onboarding entity. Quote replaced 2026-11-01: the 2026-10-03 wording (\"Only businesses from the countries in the table below are eligible for onboarding...\") is no longer on the page. The rewrite states the registration scope more plainly, and the entity column is now labelled \"Airwallex Entity\". This country is still on the list; status unchanged."
             }
           ]
         }
       },
       "caveats": [
-        "Airwallex's published country policy is keyed to the business's registration country, not the owner's country of residence (https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories). Since 2026-10-03 every country cell here reads unknown: a US LLC qualifies through the US row of that list, and no Airwallex page read on 2026-10-03 accepts or restricts a US-LLC owner based on where the owner lives (eligibility criteria: https://help.airwallex.com/hc/en-gb/articles/900001757026-Eligibility-to-open-an-account).",
+        "Airwallex's country list (https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories) lists supported business registration locations; a US LLC passes it through the US row. As re-read 2026-11-08, Airwallex's US documents page (https://help.airwallex.com/hc/en-gb/articles/4419267227417-Documents-required-for-companies-in-the-US) adds an owner condition, \"No owner or Ultimate Beneficial Owner (UBO) lives in a restricted country or territory\", and points to that list for it. The list names no restricted set and says nothing about owners, so whether Airwallex refuses an owner who lives in a country absent from it (Pakistan, Nigeria and Turkey among the eight here) is not published. Every country cell here reads unknown until Airwallex says so.",
         "Airwallex describes its US banking partnerships as designed to provide FDIC coverage up to $250,000; funds are held in a pooled for-benefit-of omnibus account at Evolve Bank & Trust rather than an individual deposit account, and pass-through coverage depends on qualified-account conditions.",
-        "The fully-online account-opening statement comes from a UK-audience marketing page describing the USD Global Account flow for UK businesses; no US-specific statement on in-person or video verification was found.",
-        "Statements about USD accounts without a US entity, and about linking account details to Amazon US, PayPal and Shopify, come from marketing pages describing the Global Account product for non-US-registered businesses; US-company requirements (EIN letter, formation documents) apply separately.",
-        "Until 2026-10-03, Pakistan, Nigeria and Turkey read as explicitly restricted on their absence from the registration-country list; that list does not govern owner residency, so they now read unknown with the other five. A separate SWIFT-deposit restriction page naming these and other countries applies to Denmark- and Hong Kong-based Global Accounts, not US account details."
+        "The fully-online account-opening statement comes from a UK-audience marketing page. Since the 2026-11-08 re-read, the US documents page also describes the US flow: identity is verified on a mobile device with a photo of the ID and a live selfie, and no in-person step is described.",
+        "Statements about USD accounts without a US entity, and about linking account details to Amazon US, PayPal and Shopify, come from marketing pages describing the Global Account product for non-US-registered businesses; the requirements on the US documents page apply separately to a US company.",
+        "Until 2026-10-03, Pakistan, Nigeria and Turkey read as explicitly restricted on their absence from the registration-country list; they have read unknown since, with the other five. The 2026-11-08 owner condition (first caveat) points to the same list, which still names no restricted set. A separate SWIFT-deposit restriction page naming these and other countries applies to Denmark- and Hong Kong-based Global Accounts, not US account details."
       ],
       "access_score": {
         "access_openness": 0,
@@ -3374,9 +3402,9 @@
         "verification": "adversarial_2026-10-27",
         "evidence": [
           {
-            "url": "https://support.grasshopper.bank/hc/en-us/articles/6216138633492-Create-Users-Company-Approvals",
-            "tier": "T1",
-            "date": "accessed 2026-07-28",
+            "url": "https://web.archive.org/web/20250616230636/https://support.grasshopper.bank/hc/en-us/articles/6216138633492-Create-Users-Company-Approvals",
+            "tier": "T1-archived",
+            "date": "snapshot 2025-06-16 (article removed from live site: 404 on 2026-11-13, flagged by Ahrefs site audit 2026-11-12; live page accessed 2026-07-28); quote re-verified verbatim in the snapshot 2026-11-13",
             "quote": "Once you create a new user, the user will need to authenticate by SMS/voice code with the phone number provided prior to logging in for the first time."
           }
         ]
@@ -3578,12 +3606,20 @@
         "ssn_itin": "conditional"
       },
       "rails": {
-        "summary": "Business Banking is a business checking account at partner bank Column N.A. Global USD is not a bank deposit: balances are held in USDSL stablecoin (ERC-20 on Base) with US account and routing numbers for ACH and wires.",
+        "summary": "Business Banking is a business checking account at partner bank Column N.A. Global USD is not a bank deposit: Slash's help article (last updated October 26, 2026) says deposits are converted to USDC, a stablecoin, and the balance is denominated in USDC, with US account and routing numbers for ACH and wires. Slash pages disagree on which stablecoin; see caveats.",
         "evidence": [
           {
             "url": "https://www.slash.com/help-center/global-usd/what-s-the-slash-global-usd-account",
             "tier": "T1",
-            "date": "accessed 2026-08-30"
+            "date": "accessed 2026-08-30; re-read 2026-11-01 (source-change alert): article rewritten (marked 'Last updated October 26, 2026')",
+            "quote": "Your account balance is denominated in USDC — a stablecoin pegged 1:1 to the US Dollar. ... Funds deposited via any method are converted to USDC and reflected as your account balance.",
+            "note": "Quote added 2026-11-01. The previous version of this article (marked 'Last updated April 9, 2026') read \"Your account balance is denominated in USDSL\" and \"USDSL is an ERC-20 token on the Base network, issued by Bridge Building Inc.\" (next evidence row). The rewrite names USDC and drops the USDSL section, and https://www.slash.com/help-center/global-usd/what-is-usdsl returned 404 on 2026-11-01. \"ERC-20 on Base\" is removed from the summary: no live Slash page read on 2026-11-01 states it."
+          },
+          {
+            "url": "https://web.archive.org/web/20260708150351/https://www.slash.com/help-center/global-usd/what-s-the-slash-global-usd-account",
+            "tier": "T1-archived",
+            "date": "snapshot 2026-07-08 (article marked 'Last updated April 9, 2026'; live article rewritten 2026-10-26; retrieved 2026-11-01)",
+            "quote": "Your account balance is denominated in USDSL — a stablecoin pegged 1:1 to the US Dollar. ... USDSL is an ERC-20 token on the Base network, issued by Bridge Building Inc., a licensed stablecoin issuer."
           },
           {
             "url": "https://www.slash.com/faq",
@@ -3670,7 +3706,8 @@
           {
             "url": "https://www.slash.com/help-center/global-usd/what-s-the-slash-global-usd-account",
             "tier": "T1",
-            "date": "accessed 2026-08-30"
+            "date": "accessed 2026-08-30; re-read 2026-11-01 (source-change alert): article rewritten, footer sentence unchanged",
+            "quote": "Digital assets are not bank deposits, legal tender, or covered by FDIC, SIPC, or any other government-backed insurance."
           }
         ]
       },
@@ -3707,8 +3744,8 @@
             {
               "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... India | IND | Medium"
+              "date": "accessed 2026-10-03; re-read 2026-11-15 (source-change alert): table reformatted, row unchanged; quote re-copied without column separators",
+              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... India IND Medium"
             }
           ]
         },
@@ -3726,8 +3763,9 @@
             {
               "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Please note that Bridge services are unavailable for individuals and businesses located in Algeria, Burundi, China, Japan, and Tunisia. ... China | CHN | High | No | No | No | No | No | No"
+              "date": "accessed 2026-10-03; re-read 2026-11-15 (source-change alert): table reformatted, row unchanged; quote re-copied without column separators",
+              "quote": "Please note that Bridge services are unavailable for individuals and businesses located in Algeria, Burundi, China, Japan, and Tunisia. ... China CHN High No No No No No No",
+              "note": "Row as printed. Column order from the table header: 'ISO alpha-3 Risk Classification Tier US ACH/FedWire SEPA (EUR) FPS (GBP) SPEI (MXN), PIX (BRL), Bre-B/Bank (COP) Crypto to Crypto Custodial wallets'."
             }
           ]
         },
@@ -3745,8 +3783,8 @@
             {
               "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... United Kingdom of Great Britain and Northern Ireland | GBR | Low"
+              "date": "accessed 2026-10-03; re-read 2026-11-15 (source-change alert): table reformatted, row unchanged; quote re-copied without column separators",
+              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... United Kingdom of Great Britain and Northern Ireland GBR Low"
             }
           ]
         },
@@ -3764,8 +3802,8 @@
             {
               "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... Canada | CAN | Low"
+              "date": "accessed 2026-10-03; re-read 2026-11-15 (source-change alert): table reformatted, row unchanged; quote re-copied without column separators",
+              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... Canada CAN Low"
             }
           ]
         },
@@ -3783,8 +3821,9 @@
             {
               "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "High Risk: Bridge will facilitate services for these jurisdictions with additional due diligence requirements and controls for individuals and businesses. ... Pakistan | PAK | High | US ACH/FedWire: No"
+              "date": "accessed 2026-10-03; re-read 2026-11-15 (source-change alert): table reformatted, row unchanged; quote re-copied without column separators",
+              "quote": "High Risk: Bridge will facilitate services for these jurisdictions with additional due diligence requirements and controls for individuals and businesses. ... Pakistan PAK High No",
+              "note": "Row as printed. Column order from the table header: 'ISO alpha-3 Risk Classification Tier US ACH/FedWire SEPA (EUR) FPS (GBP) SPEI (MXN), PIX (BRL), Bre-B/Bank (COP) Crypto to Crypto Custodial wallets'."
             }
           ]
         },
@@ -3802,8 +3841,8 @@
             {
               "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... Nigeria | NGA | High"
+              "date": "accessed 2026-10-03; re-read 2026-11-15 (source-change alert): table reformatted, row unchanged; quote re-copied without column separators",
+              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... Nigeria NGA High"
             }
           ]
         },
@@ -3821,8 +3860,8 @@
             {
               "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... Turkey | TUR | High"
+              "date": "accessed 2026-10-03; re-read 2026-11-15 (source-change alert): table reformatted, row unchanged; quote re-copied without column separators",
+              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... Turkey TUR High"
             }
           ]
         },
@@ -3840,14 +3879,14 @@
             {
               "url": "https://apidocs.bridge.xyz/platform/customers/compliance/supported-countries-list",
               "tier": "T1",
-              "date": "accessed 2026-10-03",
-              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... Brazil | BRA | Medium"
+              "date": "accessed 2026-10-03; re-read 2026-11-15 (source-change alert): table reformatted, row unchanged; quote re-copied without column separators",
+              "quote": "Please note that these tables refers to where Bridge can onboard customers based on their residence, not where Bridge can support transactions. ... Brazil BRA Medium"
             }
           ]
         }
       },
       "caveats": [
-        "The Global USD Account is not a bank deposit account: balances are held in the USDSL stablecoin (ERC-20 on Base) with no FDIC, SIPC, or government-backed insurance. Statements that no SSN or ITIN is needed refer to this product, not to an insured bank account.",
+        "The Global USD Account is not a bank deposit account, and its balances carry no FDIC, SIPC, or government-backed insurance. Slash's own pages disagree on which stablecoin holds them. The help article https://www.slash.com/help-center/global-usd/what-s-the-slash-global-usd-account (last updated October 26, 2026) says \"Funds deposited via any method are converted to USDC\"; the same article as archived on 2026-07-08 said USDSL. The Global USD supported-countries article https://www.slash.com/help-center/global-usd/supported-countries-for-global-usd (last updated July 22, 2026) still says \"The Slash Global USD Account and USDSL are provided in partnership with Bridge.\" Statements that no SSN or ITIN is needed refer to this product, not to an insured bank account.",
         "The no-SSN/ITIN and fully-online-verification statements appear on Slash's own marketing blog rather than its help center; the help-center eligibility page does not state an SSN/ITIN policy for Business Banking.",
         "As re-read 2026-10-03, Slash publishes no country lists of its own (https://www.slash.com/help-center/getting-started/how-to-know-if-you-re-eligible-for-slash): it links Bridge's residence-based list for the Global USD Account and USDSL, Rain's prohibitions list for Global Cards, and Column N.A.'s US-registered-business condition for Business Banking. The Business Banking restricted-country list and Global USD lists that earlier versions of this entry cited are not on the page."
       ],
@@ -3870,17 +3909,20 @@
       "partner_banks": "Cross River Bank; Grasshopper Bank, N.A.",
       "non_resident_stance": "conditional",
       "entity": {
-        "summary": "US-registered LLCs (single/multi-member), C-Corps, S-Corps, and non-US entities eligible subject to country rules, per help center; approval not automatic. EIN required; pending-EIN path with 60-day letter deadline.",
+        "summary": "US-registered LLCs (single/multi-member), C-Corps, S-Corps, partnerships (LP, LLP, general), sole proprietorships, nonprofits, trusts (subject to additional review), fund structures, and non-US entities subject to country rules, per help center; approval not guaranteed for any entity type. LLCs and corporations need an EIN; pending-EIN path with 60-day letter deadline.",
         "evidence": [
           {
             "url": "https://support.meow.com/articles/5258706896-what-types-of-businesses-and-entities-can-open-a-meow-account",
             "tier": "T1",
-            "date": "Last updated 2 months ago (accessed 2026-07-08)"
+            "date": "Last updated 2 months ago (accessed 2026-07-08); re-read 2026-11-01 (source-change alert): page marked 'Last updated 1 day ago'",
+            "quote": "U.S.-registered entities: LLCs (Single-member and multi-member) C-Corporations S-Corporations Limited Partnerships (LPs) Limited Liability Partnerships (LLPs) General Partnerships Sole proprietorships Nonprofit organizations and foundations Trusts (subject to additional review) ... Other non-U.S. business entities (subject to country eligibility ... ) ... No. Approval is not guaranteed for any entity type.",
+            "note": "Quote added 2026-11-01. The summary listed only LLCs, C-Corps and S-Corps; the page now lists partnerships, sole proprietorships, nonprofits, trusts and fund structures too. No stored quote and no usable archive copy (the 2026-07-08 Wayback capture is a script shell), so whether the list grew or the summary was incomplete cannot be told."
           },
           {
             "url": "https://support.meow.com/articles/8420256334-can-i-open-a-business-account-without-an-ein-or-with-a-pending-ein-application",
             "tier": "T1",
-            "date": "Last updated 8 months ago (accessed 2026-07-08)"
+            "date": "Last updated 8 months ago (accessed 2026-07-08); re-read 2026-11-01 (source-change alert): page marked 'Last updated 1 day ago', same facts",
+            "quote": "As an LLC or corporation, you'll need an EIN to open a business account, even if you don't have employees. ... Provide the official EIN letter within 60 days of opening the account"
           }
         ]
       },
@@ -3897,7 +3939,7 @@
           {
             "url": "https://support.meow.com/articles/8263289629-prohibited-countries",
             "tier": "T1",
-            "date": "Last updated 5 months ago (accessed 2026-07-08)"
+            "date": "Last updated 5 months ago (accessed 2026-07-08); re-read 2026-11-15 (source-change alert): page rewritten, list shortened to 21 countries"
           }
         ]
       },
@@ -3926,7 +3968,7 @@
         ]
       },
       "card": {
-        "summary": "Physical and virtual Visa corporate cards at no cost. The only published delivery flow ends in the US ('shipped internationally from Poland through DHL and then transferred to USPS for final delivery in the US'; 'mailed to your business address'), but no page states or prohibits delivery outside the US, so the cell is unknown rather than 'cards ship to US addresses only'. Virtual cards issue instantly. Meow's prohibited-countries page lists the countries where it cannot open accounts for founders or beneficial owners living in (or in some cases citizens of) them, incl. Nigeria, Philippines, Vietnam.",
+        "summary": "Physical and virtual Visa corporate cards at no cost. The only published delivery flow ends in the US ('shipped internationally from Poland through DHL and then transferred to USPS for final delivery in the US'; 'mailed to your business address'), but no page states or prohibits delivery outside the US, so the cell is unknown rather than 'cards ship to US addresses only'. Virtual cards issue instantly. Meow's prohibited-countries page lists the countries where it cannot open accounts for founders or beneficial owners living in (or in some cases citizens of) them.",
         "issuance": "unknown",
         "card_restricted_list_url": null,
         "verification": "adversarial_2026-10-27",
@@ -3946,8 +3988,8 @@
           {
             "url": "https://support.meow.com/articles/8263289629-prohibited-countries",
             "tier": "T1",
-            "date": "accessed 2026-07-28",
-            "quote": "we currently are unable to open accounts for founders and beneficial owners living in or, in some cases, who are citizens of the following countries [34 countries incl. Nigeria, Philippines, Vietnam]"
+            "date": "accessed 2026-07-28; re-read 2026-11-15 (source-change alert): page rewritten, list shortened to 21 countries; the 2026-07-08 Wayback copy lists 35. The 14 removed (incl. Nigeria, the Philippines, Vietnam) are exactly the ones also on the supported list; none added",
+            "quote": "Meow supports US companies founded by people from around the world. However, we currently can't open accounts for founders and beneficial owners who live in, or in some cases are citizens of, the countries below."
           }
         ]
       },
@@ -4042,7 +4084,7 @@
             {
               "url": "https://support.meow.com/articles/8263289629-prohibited-countries",
               "tier": "T1",
-              "date": "Last updated 5 months ago (accessed 2026-07-08)"
+              "date": "Last updated 5 months ago (accessed 2026-07-08); re-read 2026-11-15 (source-change alert): list shortened to 21 countries, still does not name China"
             }
           ]
         },
@@ -4080,21 +4122,28 @@
             {
               "url": "https://support.meow.com/articles/8263289629-prohibited-countries",
               "tier": "T1",
-              "date": "Last updated 5 months ago (accessed 2026-07-08)"
+              "date": "Last updated 5 months ago (accessed 2026-07-08); re-read 2026-11-15 (source-change alert): list shortened to 21 countries, still does not name Pakistan"
             }
           ]
         },
         "nigeria": {
-          "status": "unknown",
-          "note": "Conflicting live provider pages: on the older prohibited-country list and the newer supported-country list; no single published verdict.",
+          "status": "explicit_accept",
+          "note": "On the provider's published supported-country list for account opening and onboarding; not on the prohibited list. Until about 2026-11-12 Nigeria was on both lists and this cell read unknown (conflicting sources). Meow then shortened the prohibited list, which no longer names Nigeria and points readers to the supported list.",
           "evidence": [
+            {
+              "url": "https://support.meow.com/articles/8173743656-what-countries-does-meow-support",
+              "tier": "T1",
+              "date": "Last updated 3 months ago (accessed 2026-11-15)",
+              "quote": "The following countries are supported for account opening and onboarding: ... Nigeria"
+            },
             {
               "url": "https://support.meow.com/articles/8263289629-prohibited-countries",
               "tier": "T1",
-              "date": "Prohibited list updated 5 months ago; supported list updated 2 months ago (both accessed 2026-07-08)"
+              "date": "Last updated 3 days ago (accessed 2026-11-14; re-read 2026-11-15)",
+              "quote": "Meow supports US companies founded by people from around the world. However, we currently can't open accounts for founders and beneficial owners who live in, or in some cases are citizens of, the countries below.",
+              "note": "The list that follows names 21 countries; Nigeria is not one of them. The 2026-07-08 Wayback copy (https://web.archive.org/web/20260708131858/https://support.meow.com/articles/8263289629-prohibited-countries) lists Nigeria."
             }
-          ],
-          "unknown_kind": "conflicting_sources"
+          ]
         },
         "turkey": {
           "status": "explicit_accept",
@@ -4120,18 +4169,18 @@
         }
       },
       "caveats": [
-        "The provider's prohibited-country list and its newer supported-country list conflict: around 14 countries (including Nigeria, Philippines, Vietnam, Ukraine, Taiwan) currently appear on both pages; eligibility for those countries is not determinable from published pages alone.",
+        "Until about 2026-11-12 the provider's prohibited-country list and its supported-country list conflicted: 14 countries (including Nigeria, Philippines, Vietnam, Ukraine, Taiwan) appeared on both. The prohibited list has since been shortened and no longer names them; cells for those countries rest on the two pages as re-read 2026-11-15.",
         "A physical operating address (US or abroad) with documentary proof is required to apply; the provider states a virtual address is insufficient, including for remote-first companies.",
         "Approval is not automatic for any entity type; all applications go through KYC (identity) and KYB (business) review, per the provider's help center.",
         "The provider does not publish which partner bank (Cross River, Grasshopper, or other banks named on specific product pages) issues a given customer's routing and account number."
       ],
       "access_score": {
-        "access_openness": 62.5,
+        "access_openness": 75,
         "evidence_coverage": 97,
-        "explicit_accept": 5,
+        "explicit_accept": 6,
         "explicit_restrict": 0,
         "no_published_restriction": 2,
-        "unknown": 1,
+        "unknown": 0,
         "evidence_credit": 16.5,
         "evidence_cells": 17
       }
@@ -4788,13 +4837,13 @@
         ]
       },
       "onboarding": {
-        "summary": "Online, phone, and branch application channels published; online applications can complete the same day per provider. Foreign business customers are unable to apply, per the LLC application-requirements page.",
+        "summary": "Online, phone, and branch application channels published; online applications can complete the same day per provider. Foreign business customers are unable to apply, per the LLC application-requirements page. The checking-accounts page adds that \"some complex business types may require an in person financial center visit\".",
         "remote": "conditional",
         "evidence": [
           {
             "url": "https://business.bankofamerica.com/en/deposits/checking-accounts",
             "tier": "T1",
-            "date": "accessed 2026-07-08"
+            "date": "accessed 2026-07-08; re-read 2026-11-15 (source-change alert): page adds that some complex business types may require an in-person visit"
           },
           {
             "url": "https://business.bankofamerica.com/en/deposits/checking-accounts/limited-liability-company-application-requirements",
@@ -5347,12 +5396,12 @@
       },
       "onboarding": {
         "remote": "fully_remote",
-        "summary": "Fully remote and explicitly cross-border: \"Open a Business account for your US-incorporated business in minutes, even if you live elsewhere\" and \"Set up a Business account for your US-incorporated business from an eligible country within 24 hours of submitting your application\". Identity verification is a video selfie plus a national ID or residence permit; Revolut states it aims to review within 24 hours. No in-person or US-visit step is published.",
+        "summary": "Fully remote and explicitly cross-border: \"Open a Business account for your US-incorporated business in minutes, even if you live elsewhere\" and \"Set up a Business account for your US-incorporated business from an eligible country within 24 hours of submitting your application\". Identity verification: the help-centre document list names \"video selfie, national ID, residence permit\", while the US landing page names \"proof and verification of your identity (government-issued passport)\". Revolut states it aims to review within 24 hours. No in-person or US-visit step is published.",
         "evidence": [
           {
             "url": "https://www.revolut.com/business/open-account-online/us-business-account/",
             "tier": "T1",
-            "date": "accessed 2026-08-14; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert)"
+            "date": "accessed 2026-08-14; re-read 2026-10-11 (source-change alert); re-read 2026-10-18 (source-change alert); re-read 2026-11-15 (source-change alert): the page names a government-issued passport for identity verification"
           },
           {
             "url": "https://help.revolut.com/en-US/business/help/setting-up-an-account/onboarding/additional-information-needed-for-onboarding/",
