@@ -3052,7 +3052,7 @@
         ]
       },
       "card": {
-        "summary": "Employee cards issue physical or virtual; Company cards are virtual-only — re-read live 2026-08-14 and still accurate. Physical shipping is now UNKNOWN, downgraded from 'virtual cards only from abroad' on 2026-08-14: the international-shipping prohibition this cell rested on (\"ship your physical card to any business or residential address within the same ordering country ... we are not able to ship physical cards internationally\") survives ONLY in the 2025-03-27 Wayback snapshot. The live successor article at the same article ID was retitled \"How do I create a physical employee card\" and, read in full on 2026-08-14, carries no shipping-country statement at all — its only delivery restriction is \"we are not able to deliver physical cards to PO Boxes\", and it offers three delivery-address options (company registered address, employee-supplied address, or a different address) without geographic qualification. We cannot tell from the outside whether the policy changed or only the documentation did, so neither the restriction nor its removal is asserted. Virtual cards are instant, attached to every physical card, and carry no published cardholder-residence restriction.",
+        "summary": "Employee cards can be physical or virtual. The help article says physical Employee cards are not available in all regions and points to the features available for the registered business location; an account that shows no physical option supports virtual cards only. Physical shipping abroad is UNKNOWN, downgraded from 'virtual cards only from abroad' on 2026-08-14: the international-shipping prohibition this cell rested on (\"ship your physical card to any business or residential address within the same ordering country ... we are not able to ship physical cards internationally\") survives ONLY in the 2025-03-27 Wayback snapshot. The live article at the same ID, retitled \"Creating a physical employee card\" and rewritten again by 2026-12-05, offers three delivery-address choices (company address, the employee's address, or a different address) and makes no shipping-country statement. Earlier versions said Company cards are virtual-only; the 2026-12-05 rewrite no longer mentions Company cards, so that is not asserted here. We cannot tell from the outside whether the shipping policy changed or only the documentation did, so neither the restriction nor its removal is asserted. Virtual card details work online as soon as the card is created, while the physical card is in transit.",
         "issuance": "unknown",
         "card_restricted_list_url": null,
         "verification": "adversarial_2026-10-27",
@@ -3060,8 +3060,9 @@
           {
             "url": "https://help.airwallex.com/hc/en-gb/articles/900006071006-How-do-I-create-a-physical-employee-card",
             "tier": "T1",
-            "date": "accessed 2026-10-27",
-            "quote": "Airwallex supports Employee cards or Company cards. Employee cards can be issued as either virtual or physical cards. Company cards are only available in virtual form."
+            "date": "accessed 2026-10-27; re-read 2026-12-06 (source-change alert): article rewritten, the Employee/Company card sentence is gone",
+            "quote": "Physical Employee cards are not available in all regions (check What features and products are available in my registered business location for your registered business location). If your account does not show the physical option, it supports virtual cards only. ... Select Company address to use the displayed address, or Employee address to ask the employee cardholder to provide it after signing in. ... For another delivery address, select Send to a different address.",
+            "note": "Quote until 2026-12-05: 'Airwallex supports Employee cards or Company cards. Employee cards can be issued as either virtual or physical cards. Company cards are only available in virtual form.' Not on the page read 2026-12-06 (stealth fetch)."
           },
           {
             "url": "https://web.archive.org/web/20250327174053/https://help.airwallex.com/hc/en-gb/articles/900006071006-How-can-I-get-a-physical-card",
@@ -3111,7 +3112,7 @@
         ]
       },
       "onboarding": {
-        "summary": "Fully online. On the US application the applicant verifies identity on a mobile device: scan a QR code, photograph the original government-issued ID and take a live selfie; no in-person step is described. Airwallex may then request more documents. For a business that is foreign or largely operated outside the US these may include a recent statement from a brick-and-mortar US bank (Airwallex says US neobank statements are not accepted for this request), contracts with established US businesses, invoices from US customers, evidence of US-based employees, or a coworking lease.",
+        "summary": "Fully online. On the US application the applicant verifies identity with a government-issued photo ID and a mobile device: a liveness check, then a photo of the original ID and a live selfie; no in-person step is described. Airwallex may then request more documents. For a business that is foreign or largely operated outside the US these may include a recent statement from a brick-and-mortar US bank (Airwallex says US neobank statements are not accepted for this request), contracts with established US businesses, invoices from US customers, evidence of US-based employees, or a coworking lease.",
         "remote": "fully_remote",
         "evidence": [
           {
@@ -3122,8 +3123,8 @@
           {
             "url": "https://help.airwallex.com/hc/en-gb/articles/4419267227417-Documents-required-for-companies-in-the-US",
             "tier": "T1",
-            "date": "accessed 2026-08-02; re-read 2026-11-08 (source-change alert): page rewritten, adds a FAQ for owners who live outside the US",
-            "quote": "Scan the QR code shown on screen with your mobile device. ... Follow the prompts to take a photo of your original government-issued ID and a live selfie. ... We may request additional documents if your business is foreign or is largely operated outside the US. ... A recent US bank statement from a brick-and-mortar bank. US neobank statements, such as Mercury statements, are not accepted for this request."
+            "date": "accessed 2026-08-02; re-read 2026-11-08 (source-change alert): page rewritten, adds a FAQ for owners who live outside the US; re-read 2026-12-06 (source-change alert): page retitled 'Apply for an Airwallex account: businesses registered in US', QR-code step removed",
+            "quote": "Government-issued photo ID and a mobile device for identity and liveness verification. ... Complete the liveness check when prompted. Select Submit, then follow the instructions to photograph the original ID and take a live selfie. ... We may request additional documents if your business is foreign or is largely operated outside the US. ... A recent US bank statement from a brick-and-mortar bank. US neobank statements, such as Mercury statements, are not accepted for this request."
           }
         ]
       },
@@ -3644,16 +3645,16 @@
         ]
       },
       "card": {
-        "summary": "Physical Visa charge cards ship internationally (order form offers 'international orders may include standard or express shipping'; fees per account fee schedule); no published restricted-country list for card shipping. Virtual cards available immediately. Signup article carries an unresolved tension recorded verbatim: applicants abroad with a qualifying US entity are supported, yet 'all addresses provided must be located within the United States' for business banking applications.",
-        "issuance": "international_shipping",
-        "card_restricted_list_url": null,
+        "summary": "Physical Visa charge cards ship to supported international addresses; the order form's country selector shows the current destinations, and international orders may use standard or express shipping (fees per account fee schedule). Since the 2026-12-05 page edit Slash publishes the destinations it does not ship to: sanctioned or not served (18, incl. Cuba, Iran, North Korea, Russia, Syria), suspended or restricted postal service (Afghanistan, Bhutan, Haiti, Indonesia, Ukraine, Venezuela) and 11 remote destinations. None of the eight BAIX countries is on that list. Virtual cards available immediately. Signup article carries an unresolved tension recorded verbatim: applicants abroad with a qualifying US entity are supported, yet 'all addresses provided must be located within the United States' for business banking applications.",
+        "issuance": "restricted_list",
+        "card_restricted_list_url": "https://www.slash.com/help-center/corporate-cards/how-to-order-and-activate-a-physical-slash-card",
         "verification": "adversarial_2026-10-27",
         "evidence": [
           {
             "url": "https://www.slash.com/help-center/corporate-cards/how-to-order-and-activate-a-physical-slash-card",
             "tier": "T1",
-            "date": "accessed 2026-07-28",
-            "quote": "At the bottom of the form, enter your shipping address and select a shipping method. Domestic orders may include standard, priority, or express shipping; international orders may include standard or express shipping."
+            "date": "accessed 2026-07-28; re-read 2026-12-06 (source-change alert): page adds an 'International shipping availability' section with exclusion lists",
+            "quote": "At the bottom of the form, enter your shipping address and select a shipping method. Domestic orders may include standard, priority, or express shipping; international orders may include standard or express shipping. ... Slash can ship standard physical cards—and metal cards when the metal option is available—to supported international addresses. The country selector in the order form shows the currently supported destinations. ... Suspended or restricted postal service: Afghanistan, Bhutan, Haiti, Indonesia, Ukraine, and Venezuela."
           },
           {
             "url": "https://www.slash.com/help-center/getting-started/signing-up-for-slash-what-you-ll-need-to-get-started",
