@@ -1,6 +1,6 @@
 {
   "name": "banking-access-index",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "What 19 US business banking providers publish about applicants who are not US tax residents but own a US LLC, across 8 countries. Every cell carries its source URL and the date that URL was read. Absence from a prohibited list is never reported as acceptance.",
   "author": {
     "name": "Global Solo",

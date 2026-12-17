@@ -26,9 +26,5 @@ codex plugin marketplace add global-solo/banking-access-index-mcp
 codex plugin add banking-access-index@global-solo
 ```
 
-For structured tool calls instead of a skill, the same data is served by the MCP server at the
-root of [this repository](https://github.com/global-solo/banking-access-index-mcp)
-(`npx github:global-solo/banking-access-index-mcp`).
-
 Dataset: CC BY 4.0, archived with a DOI ([10.5281/zenodo.21336392](https://doi.org/10.5281/zenodo.21336392)).
 Plugin: MIT.
